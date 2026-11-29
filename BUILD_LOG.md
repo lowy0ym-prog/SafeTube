@@ -95,3 +95,10 @@
 
 ## Attempt 20 (custom) - lock semantics: freeze at the moment of turning ON
 - Turning the lock ON now freezes the cleared set at that moment (reviewed earlier + checked clean by the phone while it was OFF, minus blocked). Videos released or not checked after that stay hidden. To admit newer good videos: lock OFF, let them be checked, lock ON. Unit test + emulator phases (ON -> OFF -> ON). The phone's check is text-only, so a video judged clean while the lock is OFF may still have a woman on the cover; it is up to the person to look before locking again.
+
+## Attempt 21 (custom) - playlist covers (the gap the user found)
+- MISSED EARLIER: I reviewed video covers only; the freeCodeCamp Playlists tab shows playlist covers (often the first video's cover), and some show a woman. Not reviewed before this attempt.
+- Reviewed all 71 playlist covers that yt-dlp lists for the channel (4 contact sheets, by eye): 14 show a woman (or a conference about women) -> assets/fcc_playlist_covers.txt ("B"), 57 clear ("A"). yt-dlp warned it skips some item types (courses/shows), so the app may list playlists I did not see; those are covered by the guard below.
+- App: a hidden cover is not loaded at all (no network request): a plain "Cover hidden" tile is shown; the playlist and its videos stay (videos are filtered individually). Playlist title/description naming a blocked woman also hides the cover.
+- Admin: "Hide new playlist covers" (default ON, freeCodeCamp only): covers not reviewed are not loaded. OFF: new covers load and are remembered; ON again: those remembered stay, only later ones are hidden. Per playlist: the three-dot menu has "Hide this cover".
+- Emulator test reads the app's own SAFETUBE_COVER log lines while scrolling the whole Playlists tab, for guard ON / OFF / ON with 3 covers made "new" by a test hook, and taps "Hide this cover".

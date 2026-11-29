@@ -65,6 +65,10 @@ public class YouTubePlaylist extends CardData implements Serializable {
 		}
 	}
 
+	public String getDescription() {
+		return description;
+	}
+
 	public long getVideoCount() {
 		return videoCount;
 	}

@@ -192,6 +192,61 @@ visit_channel lockback
 { echo "== C. lock turned ON again: the 4 cleared videos stay visible (now:1)"; t4 lockback;
   echo "titles: base $(wc -l < shots/base_titles.txt) lockon $(wc -l < shots/lockon_titles.txt) lockoff $(wc -l < shots/lockoff_titles.txt) lockback $(wc -l < shots/lockback_titles.txt)"; } >> shots/lock_check.txt
 
+# ---- Phase 8: playlist covers (freeCodeCamp Playlists tab). Reads the app's own SAFETUBE_COVER log lines.
+open_playlists() { # $1 = tag ; opens freeCodeCamp > Playlists, scrolls the whole tab
+  adb logcat -c
+  adb shell am force-stop $PKG; sleep 2
+  adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 20
+  adb shell input tap 28 52; sleep 3; shot $1_drawer
+  read X Y <<< "$(tapnode shots/$1_drawer.xml freecodecamp 400 50)"; adb shell input tap $X $Y; sleep 20
+  shot $1_ch; read PX PY <<< "$(tapnode shots/$1_ch.xml playlists)"; echo "$1 playlists tab: $PX $PY" >> shots/steps.txt
+  adb shell input tap $PX $PY; sleep 15; shot $1_pl_0
+  for i in $(seq 1 40); do adb shell input swipe 160 560 160 130 350; sleep 2; done
+  shot $1_pl_end
+  adb logcat -d -v brief 2>/dev/null | grep SAFETUBE_COVER | sed 's/^.*SAFETUBE_COVER[^:]*: //' | sort -u > shots/$1_cover.txt
+}
+adb shell "run-as $PKG rm -f files/lock_cmd.txt files/lock_forget.txt"
+adb shell "run-as $PKG sh -c 'cp /dev/null files/cover_forget.txt'" > /dev/null 2>&1
+while read -u 3 -r ID; do adb shell "run-as $PKG sh -c 'echo $ID >> files/cover_forget.txt'"; done 3< tools/cover_forget_ids.txt
+open_playlists plA     # guard ON (default), 3 covers pretend-new
+adb shell "run-as $PKG sh -c 'echo off > files/cover_cmd.txt'"
+open_playlists plB     # guard OFF: new covers load
+adb shell "run-as $PKG sh -c 'echo on > files/cover_cmd.txt'"
+open_playlists plC     # guard ON again: what was seen while OFF stays
+python3 - <<'PY' > shots/cover_check.txt
+def load(p): 
+    d={}
+    for l in open(p,encoding='utf-8'):
+        if ' | ' in l: st,t=l.rstrip('\n').split(' | ',1); d.setdefault(t,set()).add(st)
+    return d
+blocked=[l.strip() for l in open('tools/fcc_playlist_cover_blocked_titles.txt',encoding='utf-8') if l.strip()]
+clear=[l.strip() for l in open('tools/fcc_playlist_cover_clear_titles.txt',encoding='utf-8') if l.strip()]
+fg=[l.strip() for l in open('tools/cover_forget_titles.txt') if l.strip()]
+for tag,label in (('plA','A guard ON (default)'),('plB','B guard OFF'),('plC','C guard ON again')):
+    d=load(f'shots/{tag}_cover.txt')
+    print(f'== {label}: playlists seen: {len(d)}')
+    print('  woman-cover playlists seen:',sum(1 for t in blocked if t in d),'of',len(blocked),'| shown:',[t for t in blocked if 'shown' in d.get(t,())])
+    print('  reviewed-clear playlists shown:',sum(1 for t in clear if 'shown' in d.get(t,())),'| hidden:',[t for t in clear if 'hidden' in d.get(t,()) and t not in fg])
+    print('  pretend-new covers:',{t:sorted(d.get(t,[])) for t in fg})
+    print('  not in my reviewed list (new/unknown) shown:',[t for t,s in d.items() if t not in blocked and t not in clear and 'shown' in s])
+PY
+# per-playlist "Hide this cover": tap the options button of the first visible playlist, choose the item
+adb shell am force-stop $PKG; sleep 2; adb logcat -c
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 20
+adb shell input tap 28 52; sleep 3; shot plD_drawer
+read X Y <<< "$(tapnode shots/plD_drawer.xml freecodecamp 400 50)"; adb shell input tap $X $Y; sleep 20
+shot plD_ch; read PX PY <<< "$(tapnode shots/plD_ch.xml playlists)"; adb shell input tap $PX $PY; sleep 15; shot plD_0
+python3 - <<'PY' > shots/plD_opt.txt
+import re
+x=open('shots/plD_0.xml',encoding='utf-8').read()
+for m in re.finditer(r'<node[^>]*options_button[^>]*>',x):
+    b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',m.group(0)); a,bb,c,d=map(int,b.groups()); print((a+c)//2,(bb+d)//2); break
+else: print("NONE")
+PY
+read OX OY < shots/plD_opt.txt; echo "options tap: $OX $OY" >> shots/steps.txt
+if [ "$OX" != "NONE" ]; then adb shell input tap $OX $OY; sleep 2; shot plD_menu; read HX HY <<< "$(tapnode shots/plD_menu.xml "hide this cover")"; adb shell input tap $HX $HY; sleep 2; shot plD_after; fi
+adb logcat -d -v brief 2>/dev/null | grep SAFETUBE_COVER | grep "hidden-by-user" > shots/plD_cover.txt
+
 adb logcat -d -v time > shots/logcat_full.txt 2>&1
 grep -E " E/| F/|AndroidRuntime|FATAL|SAFETUBE|Whitelist" shots/logcat_full.txt | grep -v "mdi\|MDD" | tail -300 > shots/logcat_filtered.txt
 rm shots/logcat_full.txt

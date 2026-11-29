@@ -32,6 +32,10 @@ public class Whitelist {
     private static final String K_STRICT = "strict_channels";
     private static final String K_ALLOW_VERDICTS = "screen_allow";
     private static final String K_LOCK_NEW = "lock_new_deep";
+    private static final String K_COVER_GUARD_OFF = "cover_guard_off";
+    private static final String K_CLEAR_COVERS = "clear_covers";
+    private static final String K_BLOCKED_COVERS = "blocked_covers";
+    private static final String K_SEEN_COVERS = "seen_covers";
     private static final String K_LOCKED_ALLOW = "locked_allow";
     private static final String K_BLOCK_VERDICTS = "screen_block";
     private static final String K_OVERRIDES = "screen_override";
@@ -63,6 +67,9 @@ public class Whitelist {
     private Set<String> strictChannels = new HashSet<>();
     private Set<String> allowVerdicts = new HashSet<>();
     private Set<String> lockedAllow = new HashSet<>();
+    private Set<String> clearCovers = new HashSet<>();   // playlist covers reviewed / seen while the guard was off: shown
+    private Set<String> blockedCovers = new HashSet<>(); // playlist covers hidden for good
+    private Set<String> seenCovers = new HashSet<>();    // covers shown while the guard is off (become "clear" when it is turned on)
     private Set<String> blockVerdicts = new HashSet<>();
     private Set<String> overrides = new HashSet<>();
     /** Channels whose videos stay hidden until their description has been checked (set by code, not by the user). */
@@ -100,6 +107,9 @@ public class Whitelist {
         strictChannels = new HashSet<>(storage.getSet(K_STRICT));
         allowVerdicts = new HashSet<>(storage.getSet(K_ALLOW_VERDICTS));
         lockedAllow = new HashSet<>(storage.getSet(K_LOCKED_ALLOW));
+        clearCovers = new HashSet<>(storage.getSet(K_CLEAR_COVERS));
+        blockedCovers = new HashSet<>(storage.getSet(K_BLOCKED_COVERS));
+        seenCovers = new HashSet<>(storage.getSet(K_SEEN_COVERS));
         blockVerdicts = new HashSet<>(storage.getSet(K_BLOCK_VERDICTS));
         overrides = new HashSet<>(storage.getSet(K_OVERRIDES));
         deepSeen = new HashSet<>(storage.getSet(K_DEEP_SEEN));
@@ -218,6 +228,68 @@ public class Whitelist {
 
     public synchronized void setDeepScanDone(boolean done) {
         storage.putString(K_DEEP_SCAN_DONE, done ? "1" : null);
+    }
+
+    // ---------------------------------------------------------------- playlist covers (freeCodeCamp)
+
+    /** Guard for playlist covers of the deep channel. Default ON: a cover not reviewed before is not loaded. */
+    public synchronized boolean isCoverGuardOn() { return storage.getString(K_COVER_GUARD_OFF) == null; }
+
+    /** Turning it ON freezes what is known: every cover shown while it was OFF stays; newer covers are hidden. */
+    public synchronized void setCoverGuard(boolean on) {
+        if (on) {
+            for (String v : seenCovers) { if (!blockedCovers.contains(v)) clearCovers.add(v); }
+            seenCovers.clear();
+            storage.putSet(K_CLEAR_COVERS, clearCovers);
+            storage.putSet(K_SEEN_COVERS, seenCovers);
+        }
+        storage.putString(K_COVER_GUARD_OFF, on ? null : "1");
+    }
+
+    /** Whether the cover picture of this playlist may be loaded. The playlist itself stays in the list. */
+    public synchronized boolean isPlaylistCoverShown(String ownerChannelRef, String playlistRef, String title, String description) {
+        String pid = normalizePlaylistId(playlistRef);
+        if (pid == null) return false;
+        if (blockedCovers.contains(pid)) return false;
+        if (Screening.classify(title, description, false) == Screening.Verdict.BLOCK) return false; // names a blocked person / woman
+        boolean guarded = ownerChannelRef == null || isDeep(ownerChannelRef);
+        if (!guarded) return true;
+        if (clearCovers.contains(pid)) return true;
+        if (isCoverGuardOn()) return false;
+        if (seenCovers.add(pid)) storage.putSet(K_SEEN_COVERS, seenCovers);
+        return true;
+    }
+
+    public synchronized boolean blockCover(String playlistRef) {
+        String pid = normalizePlaylistId(playlistRef);
+        if (pid == null) return false;
+        blockedCovers.add(pid); clearCovers.remove(pid); seenCovers.remove(pid);
+        storage.putSet(K_BLOCKED_COVERS, blockedCovers);
+        storage.putSet(K_CLEAR_COVERS, clearCovers);
+        storage.putSet(K_SEEN_COVERS, seenCovers);
+        return true;
+    }
+
+    /** Test hook only: pretend these playlist covers were never reviewed. */
+    public synchronized void forgetCoversForTest(java.util.Collection<String> ids) {
+        for (String i : ids) { String p = normalizePlaylistId(i.trim()); if (p != null) clearCovers.remove(p); }
+        storage.putSet(K_CLEAR_COVERS, clearCovers);
+    }
+
+    public synchronized int blockedCoverCount() { return blockedCovers.size(); }
+
+    public synchronized int clearCoverCount() { return clearCovers.size(); }
+
+    /** Covers reviewed before the app was built: clear ones are shown, blocked ones are hidden. Applied once per tag. */
+    public synchronized void seedCoversOnce(String tag, Set<String> clear, Set<String> block) {
+        String key = "seeded_covers_" + tag;
+        if (storage.getString(key) != null) return;
+        for (String v : block) { String p = normalizePlaylistId(v); if (p != null) blockedCovers.add(p); }
+        for (String v : clear) { String p = normalizePlaylistId(v); if (p != null && !blockedCovers.contains(p)) clearCovers.add(p); }
+        clearCovers.removeAll(blockedCovers);
+        storage.putSet(K_BLOCKED_COVERS, blockedCovers);
+        storage.putSet(K_CLEAR_COVERS, clearCovers);
+        storage.putString(key, "1");
     }
 
     /** Lock for the deep channel: when ON only videos reviewed before the lock existed are shown (default OFF). */

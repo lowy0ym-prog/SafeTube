@@ -174,6 +174,12 @@ public class AdminActivity extends AppCompatActivity {
             wl.setLockNew(!lockOn);
             render();
         });
+        final boolean coverOn = wl.isCoverGuardOn();
+        label("Hide new playlist covers (freeCodeCamp): when ON, a playlist cover that was not reviewed is not loaded (a plain tile is shown instead). " + wl.clearCoverCount() + " covers are cleared, " + wl.blockedCoverCount() + " are hidden. Turn it OFF to see new covers, then ON again to freeze what you have seen. Default ON.");
+        button("Hide new playlist covers: " + (coverOn ? "ON" : "OFF") + " (tap to change)", v -> {
+            wl.setCoverGuard(!coverOn);
+            render();
+        });
         label("Videos judged so far: " + wl.allowedVerdictCount() + " shown, " + wl.blockedVerdictCount() + " hidden.");
         final EditText ov = textField("Video URL or ID to always allow");
         button("Always allow this video", v -> {

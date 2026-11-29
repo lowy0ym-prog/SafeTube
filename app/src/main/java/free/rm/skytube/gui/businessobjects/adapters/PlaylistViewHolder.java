@@ -53,10 +53,19 @@ class PlaylistViewHolder extends RecyclerView.ViewHolder {
 
 	void setPlaylist(final YouTubePlaylist playlist) {
 		Context context = itemView.getContext();
-		Glide.with(context)
-						.load(playlist.getThumbnailUrl())
-						.apply(new RequestOptions().placeholder(R.drawable.thumbnail_default))
-						.into(binding.thumbnailImageView);
+		final boolean coverShown = free.rm.skytube.businessobjects.whitelist.Whitelists.playlistCoverShown(
+				playlist.getOwnerChannelRef(), playlist.getId(), playlist.getTitle(), playlist.getDescription());
+		android.util.Log.i("SAFETUBE_COVER", (coverShown ? "shown" : "hidden") + " | " + playlist.getTitle());
+		if (coverShown) {
+			Glide.with(context)
+							.load(playlist.getThumbnailUrl())
+							.apply(new RequestOptions().placeholder(R.drawable.thumbnail_default))
+							.into(binding.thumbnailImageView);
+		} else {
+			// not loaded at all: no request is made for a cover that may show a woman
+			Glide.with(context).clear(binding.thumbnailImageView);
+			binding.thumbnailImageView.setImageDrawable(new free.rm.skytube.businessobjects.whitelist.CoverHiddenDrawable());
+		}
 		binding.titleTextView.setText(playlist.getTitle());
 		binding.publishDateTextView.setText(playlist.getPublishDatePretty());
 		binding.viewsTextView.setText(String.format(context.getString(R.string.num_videos), playlist.getVideoCount()));
@@ -64,8 +73,19 @@ class PlaylistViewHolder extends RecyclerView.ViewHolder {
 		// Block this playlist: no PIN needed to block, only the administrator PIN can unblock.
 		binding.optionsButton.setOnClickListener(view -> {
 			android.widget.PopupMenu popup = new android.widget.PopupMenu(view.getContext(), view);
-			popup.getMenu().add("Block this playlist");
+			popup.getMenu().add(0, 1, 0, "Hide this cover");
+			popup.getMenu().add(0, 2, 1, "Block this playlist");
 			popup.setOnMenuItemClickListener(item -> {
+				if (item.getItemId() == 1) {
+					if (free.rm.skytube.businessobjects.whitelist.Whitelists.get() != null
+							&& free.rm.skytube.businessobjects.whitelist.Whitelists.get().blockCover(playlist.getId())) {
+						android.util.Log.i("SAFETUBE_COVER", "hidden-by-user | " + playlist.getTitle());
+						android.widget.Toast.makeText(view.getContext(), "Cover hidden", android.widget.Toast.LENGTH_SHORT).show();
+						Glide.with(view.getContext()).clear(binding.thumbnailImageView);
+						binding.thumbnailImageView.setImageDrawable(new free.rm.skytube.businessobjects.whitelist.CoverHiddenDrawable());
+					}
+					return true;
+				}
 				if (free.rm.skytube.businessobjects.whitelist.Whitelists.get() != null
 						&& free.rm.skytube.businessobjects.whitelist.Whitelists.get().blockPlaylist(playlist.getId())) {
 					android.widget.Toast.makeText(view.getContext(), "Playlist blocked", android.widget.Toast.LENGTH_SHORT).show();

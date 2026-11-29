@@ -33,6 +33,7 @@ public final class Whitelists {
                     w.seedBlockedVideosOnce("seen2", new java.util.HashSet<>(java.util.Arrays.asList("PVAstrvWPkQ")));
                     // Covers checked by eye on contact sheets (a woman is clearly shown): newest 240 freeCodeCamp videos.
                     seedScanResults(context, w);
+                    seedPlaylistCovers(context, w);
                     w.seedBlockedVideosOnce("covers1", new java.util.HashSet<>(java.util.Arrays.asList(
                             "JGly6PSK5iw",
                             "FVN0t1vb7k8",
@@ -78,6 +79,14 @@ public final class Whitelists {
                             String c = new String(java.nio.file.Files.readAllBytes(cf.toPath())).trim();
                             cf.delete();
                             if ("on".equals(c)) w.setLockNew(true); else if ("off".equals(c)) w.setLockNew(false);
+                        }
+                        java.io.File pf = new java.io.File(context.getFilesDir(), "cover_forget.txt");
+                        if (pf.isFile()) { w.forgetCoversForTest(java.nio.file.Files.readAllLines(pf.toPath())); pf.delete(); }
+                        java.io.File pc = new java.io.File(context.getFilesDir(), "cover_cmd.txt");
+                        if (pc.isFile()) {
+                            String c = new String(java.nio.file.Files.readAllBytes(pc.toPath())).trim();
+                            pc.delete();
+                            if ("on".equals(c)) w.setCoverGuard(true); else if ("off".equals(c)) w.setCoverGuard(false);
                         }
                     } catch (Exception ignored) { }
                     w.setUnknownListener((channelId, videoId) -> ScreenWorker.enqueue(channelId, videoId));
@@ -170,9 +179,33 @@ public final class Whitelists {
         w.recordVerdict(videoRef, v);
     }
 
+    /** Whether a playlist cover picture may be loaded (fail closed when the whitelist is not ready). */
+    public static boolean playlistCoverShown(String ownerChannelRef, String playlistRef, String title, String description) {
+        Whitelist w = get();
+        return w != null && w.isPlaylistCoverShown(ownerChannelRef, playlistRef, title, description);
+    }
+
     public static boolean playlistAllowed(String ownerChannelRef, String playlistRef) {
         Whitelist w = instance;
         return w != null && w.isPlaylistAllowed(ownerChannelRef, playlistRef);
+    }
+
+    /** Reviewed freeCodeCamp playlist covers (assets/fcc_playlist_covers.txt: "A id" clear / "B id" woman on the cover). */
+    private static void seedPlaylistCovers(Context context, Whitelist w) {
+        java.util.Set<String> clear = new java.util.HashSet<>();
+        java.util.Set<String> block = new java.util.HashSet<>();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(
+                new java.io.InputStreamReader(context.getAssets().open("fcc_playlist_covers.txt"), "UTF-8"))) {
+            String line;
+            while ((line = r.readLine()) != null) {
+                if (line.length() < 4) continue;
+                String id = line.substring(2).trim();
+                if (line.charAt(0) == 'A') clear.add(id); else if (line.charAt(0) == 'B') block.add(id);
+            }
+        } catch (Exception e) {
+            return;
+        }
+        w.seedCoversOnce("plc1", clear, block);
     }
 
     /** Verdicts for every freeCodeCamp video, decided before the app was built (assets/fcc_verdicts.txt: "A id" / "B id"). */

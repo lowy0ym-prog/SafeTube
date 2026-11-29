@@ -260,4 +260,33 @@ class WhitelistTest {
         assertTrue(again.isVideoAllowed(CH_A, "ggggggggggg"));
         assertFalse(again.isVideoAllowed(CH_A, "lllllllllll"));
     }
+
+    @Test
+    void playlistCoversAreGuardedForTheDeepChannelOnly() {
+        w.addChannel(CH_A, "A");
+        w.setDeepChannels(new HashSet<>(java.util.Arrays.asList(CH_A)));
+        String ok = "PLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", bad = "PLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
+                fresh = "PLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3", fresh2 = "PLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4";
+        w.seedCoversOnce("c", new HashSet<>(java.util.Arrays.asList(ok)), new HashSet<>(java.util.Arrays.asList(bad)));
+        assertTrue(w.isCoverGuardOn());                                   // default ON
+        assertTrue(w.isPlaylistCoverShown(CH_A, ok, "Java", ""));         // reviewed, clear
+        assertFalse(w.isPlaylistCoverShown(CH_A, bad, "Java", ""));       // reviewed, woman
+        assertFalse(w.isPlaylistCoverShown(CH_A, fresh, "Java", ""));     // new: not loaded
+        assertFalse(w.isPlaylistCoverShown(null, fresh, "Java", ""));     // owner unknown: guarded
+        assertFalse(w.isPlaylistCoverShown(CH_A, ok, "Ask Preethi Kasireddy", "")); // names a blocked woman
+        w.setCoverGuard(false);                                           // OFF: new covers load
+        assertTrue(w.isPlaylistCoverShown(CH_A, fresh, "Java", ""));
+        assertFalse(w.isPlaylistCoverShown(CH_A, bad, "Java", ""));       // still hidden
+        w.setCoverGuard(true);                                            // ON again: what was seen stays
+        assertTrue(w.isPlaylistCoverShown(CH_A, fresh, "Java", ""));
+        assertFalse(w.isPlaylistCoverShown(CH_A, fresh2, "Java", ""));    // released afterwards: hidden
+        w.blockCover(ok);                                                 // per-playlist block
+        assertFalse(w.isPlaylistCoverShown(CH_A, ok, "Java", ""));
+        w.flushVerdicts();
+        Whitelist again = new Whitelist(storage, () -> now);
+        again.setDeepChannels(new HashSet<>(java.util.Arrays.asList(CH_A)));
+        assertTrue(again.isPlaylistCoverShown(CH_A, fresh, "Java", ""));
+        assertFalse(again.isPlaylistCoverShown(CH_A, ok, "Java", ""));
+        assertTrue(again.isPlaylistCoverShown("UCbbbbbbbbbbbbbbbbbbbbbb", fresh2, "Java", "")); // other channel: not guarded
+    }
 }
