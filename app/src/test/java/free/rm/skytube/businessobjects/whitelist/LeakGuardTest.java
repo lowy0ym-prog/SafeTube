@@ -39,7 +39,7 @@ class LeakGuardTest {
         Set<String> found = new TreeSet<>();
         for (Path p : javaFiles()) {
             String t = new String(Files.readAllBytes(p), "UTF-8");
-            if (t.contains("Glide.with(") && !t.contains("Glide.with(context).clear(") || t.contains("RequestBuilder") || t.contains("ImageRequest")) {
+            if (t.contains("Glide.with(") || t.contains("RequestBuilder") || t.contains("ImageRequest")) {
                 found.add(p.getFileName().toString());
             }
         }
