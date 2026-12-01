@@ -23,6 +23,8 @@ def members(x):
             if e and e.get("id"): vs.append({"id": e["id"], "title": e.get("title")})
     return {"id": x["id"], "title": x.get("title"), "videos": vs}
 with cf.ThreadPoolExecutor(4) as ex: mem = list(ex.map(members, pls))
+up = ytj("https://www.youtube.com/playlist?list=UU" + CH[2:])
+mem.append({"id": "UPLOADS", "title": "ALL UPLOADS", "videos": [{"id": e["id"], "title": e.get("title")} for e in ((up or {}).get("entries") or []) if e and e.get("id")]})
 json.dump(mem, open("out/members.json", "w"), ensure_ascii=False, indent=0)
 for m in mem: print("PL", m["title"], len(m["videos"]), flush=True)
 verd = {}
@@ -43,7 +45,9 @@ def dl(i):
             return True
         except Exception: pass
     return False
-with cf.ThreadPoolExecutor(8) as ex: ok = dict(zip(allv, ex.map(dl, allv)))
+pl_ids = set(v["id"] for m in mem if m["id"] != "UPLOADS" for v in m["videos"])
+need = [i for i in allv if i not in verd or i in pl_ids]
+with cf.ThreadPoolExecutor(8) as ex: ok = dict(zip(need, ex.map(dl, need)))
 print("thumbs", sum(ok.values()), flush=True)
 mp = "yunet.onnx"
 try:
@@ -66,30 +70,31 @@ def trim(im):
     h, w = im.shape[:2]
     return im[int(h * 0.125):int(h * 0.875), :] if abs(w / h - 4 / 3) < 0.05 else im
 info = {}
-for i in allv:
+for i in need:
     if not ok.get(i): continue
     im = cv2.imread(f"thumbs/{i}.jpg")
     if im is None: continue
     im = trim(im); info[i] = faces(im)
 json.dump({"verdict": {i: verd.get(i, "?") for i in allv}, "faces": info, "title": allv}, open("out/info.json", "w"), ensure_ascii=False)
 print("with faces", sum(1 for v in info.values() if v > 0), "of", len(info), flush=True)
-# sheets: every video in an 'Interview' playlist + every other not-blocked video with a face
-iv = set()
-for m in mem:
-    if "nterview" in (m["title"] or ""): iv.update(v["id"] for v in m["videos"])
-sel = [i for i in allv if verd.get(i) != "B" and i in info and (info[i] > 0 or i in iv)]
-sel.sort(key=lambda i: (i not in iv, i))
-print("to review", len(sel), "of which interview", sum(1 for i in sel if i in iv), flush=True)
-cols, rws, tw, th = 3, 3, 420, 236
+def sheets(ids, prefix, cols, rws, tw, th):
+    keys = {}
+    for s in range(0, len(ids), cols * rws):
+        chunk = ids[s:s + cols * rws]
+        canvas = np.zeros((rws * th, cols * tw, 3), np.uint8)
+        for k, i in enumerate(chunk):
+            t = cv2.resize(trim(cv2.imread(f"thumbs/{i}.jpg")), (tw, th))
+            cv2.rectangle(t, (0, 0), (34, 22), (0, 0, 0), -1)
+            cv2.putText(t, str(k + 1), (3, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 1, cv2.LINE_AA)
+            r, c = divmod(k, cols); canvas[r * th:(r + 1) * th, c * tw:(c + 1) * tw] = t
+        name = f"{prefix}_{s // (cols * rws) + 1:03d}"
+        cv2.imwrite(f"out/{name}.jpg", canvas, [cv2.IMWRITE_JPEG_QUALITY, 85]); keys[name] = chunk
+    return keys
+okids = [i for i in need if i in info]
+uf = sorted(i for i in okids if i not in verd and info[i] > 0)
+un = sorted(i for i in okids if i not in verd and info[i] == 0)
+af = sorted(i for i in okids if verd.get(i) == "A" and info[i] > 0 and i in pl_ids)
+print("unknown with faces", len(uf), "unknown no face", len(un), "A in playlists with faces", len(af), "missing thumbs", [i for i in need if i not in info][:20], flush=True)
 keys = {}
-for s in range(0, len(sel), cols * rws):
-    chunk = sel[s:s + cols * rws]
-    canvas = np.zeros((rws * th, cols * tw, 3), np.uint8)
-    for k, i in enumerate(chunk):
-        t = cv2.resize(trim(cv2.imread(f"thumbs/{i}.jpg")), (tw, th))
-        cv2.rectangle(t, (0, 0), (34, 22), (0, 0, 0), -1)
-        cv2.putText(t, str(k + 1), (3, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 1, cv2.LINE_AA)
-        r, c = divmod(k, cols); canvas[r * th:(r + 1) * th, c * tw:(c + 1) * tw] = t
-    name = f"v_{s // (cols * rws) + 1:03d}"
-    cv2.imwrite(f"out/{name}.jpg", canvas, [cv2.IMWRITE_JPEG_QUALITY, 85]); keys[name] = chunk
+keys.update(sheets(uf, "u", 3, 3, 420, 236)); keys.update(sheets(un, "n", 4, 4, 315, 177)); keys.update(sheets(af, "a", 3, 3, 420, 236))
 json.dump(keys, open("out/keys.json", "w")); print("sheets", len(keys), flush=True)
