@@ -1,0 +1,21 @@
+name: plvid
+on:
+  push:
+    branches: [plvid]
+    paths: ['tools/plvid.py', '.github/workflows/plvid.yml']
+permissions:
+  contents: write
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q yt-dlp opencv-python-headless==4.10.0.84 "numpy<2"
+      - run: python3 tools/plvid.py 2>&1 | tee out.log
+      - if: always()
+        run: |
+          mkdir /tmp/pub && cp -r out /tmp/pub/ && cp out.log /tmp/pub/
+          cd /tmp/pub && git init -q -b plvid-out && git add -A
+          git -c user.name=ci -c user.email=ci@example.invalid commit -qm sheets
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plvid-out
