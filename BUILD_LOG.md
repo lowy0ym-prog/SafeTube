@@ -111,3 +111,4 @@
 
 ## Attempt 23 - emulator: playlist page, search, random-input stress test
 - Added phase 9 to tools/emu_test.sh: open a playlist page, search "python", then 2 x 1500 random events (adb monkey, seeds 11 and 42), counting crashes/ANRs. Results in shots/monkey_check.txt (not yet read at the time of writing).
+- Run 53 result: monkey 2 x 1500 events all injected, 0 FATAL EXCEPTION, 0 ANR. The playlist-page tap missed (tapped the channel picture), so the playlist page was NOT opened in that run; fixed the tap and re-run (attempt 24).

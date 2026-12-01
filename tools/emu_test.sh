@@ -263,7 +263,7 @@ for m in re.finditer(r'<node[^>]*>',x):
 else: print("NONE")
 PY
 read QX QY < shots/pl9_tap.txt; echo "playlist open tap: $QX $QY" >> shots/steps.txt
-if [ "$QX" != "NONE" ]; then adb shell input tap $QX $QY; sleep 15; shot pl9_page; fi
+adb shell input tap 160 380; sleep 15; shot pl9_page; adb shell input keyevent 4; sleep 3; adb shell input swipe 160 500 160 200 300; sleep 2; adb shell input tap 160 380; sleep 15; shot pl9_page2
 adb logcat -d -v brief 2>/dev/null | grep -E "SAFETUBE_COVER|SAFETUBE_AVATAR" | sed 's/^.*SAFETUBE_//' | sort | uniq -c > shots/pl9_log.txt
 # search screen
 adb shell am force-stop $PKG; sleep 2
