@@ -77,7 +77,7 @@ public class ThumbnailViewerActivity extends AppCompatActivity {
 
 		// only for a video that is on the whitelist and not judged to show a woman
 		if (youTubeVideo == null || !free.rm.skytube.businessobjects.whitelist.Whitelists.videoAllowed(
-				youTubeVideo.getSafeChannelId(), youTubeVideo.getVideoId().getRawId())) {
+				youTubeVideo.getSafeChannelId(), youTubeVideo.getId())) {
 			finish();
 			return;
 		}
