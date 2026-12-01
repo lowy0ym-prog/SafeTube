@@ -75,6 +75,13 @@ public class ThumbnailViewerActivity extends AppCompatActivity {
 
 		binding.thumbnailImageView.setOnClickListener(v -> finish());
 
+		// only for a video that is on the whitelist and not judged to show a woman
+		if (youTubeVideo == null || !free.rm.skytube.businessobjects.whitelist.Whitelists.videoAllowed(
+				youTubeVideo.getSafeChannelId(), youTubeVideo.getVideoId().getRawId())) {
+			finish();
+			return;
+		}
+
 		Glide.with(this)
 				.load(getThumbnailUrl())
 				.listener(new RequestListener<Drawable>() {

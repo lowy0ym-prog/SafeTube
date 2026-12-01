@@ -61,16 +61,18 @@ public class PlaylistVideosFragment extends VideosGridFragment {
         }
 
         // set the playlist's thumbnail
-        Glide.with(requireContext())
-                .load(youTubePlaylist.getThumbnailUrl())
-                .apply(new RequestOptions().placeholder(R.drawable.channel_thumbnail_default))
-                .into(binding.playlistThumbnailImageView);
-
-        // set the channel's banner
-        Glide.with(requireContext())
-                .load(youTubePlaylist.getBannerUrl())
-                .apply(new RequestOptions().placeholder(R.drawable.banner_default))
-                .into(binding.playlistBannerImageView);
+        // same rule as the playlist list: a cover that may show a woman is not loaded at all
+        if (free.rm.skytube.businessobjects.whitelist.Whitelists.playlistCoverShown(youTubePlaylist.getOwnerChannelRef(),
+                youTubePlaylist.getId(), youTubePlaylist.getTitle(), youTubePlaylist.getDescription())) {
+            Glide.with(requireContext())
+                    .load(youTubePlaylist.getThumbnailUrl())
+                    .apply(new RequestOptions().placeholder(R.drawable.channel_thumbnail_default))
+                    .into(binding.playlistThumbnailImageView);
+        } else {
+            binding.playlistThumbnailImageView.setImageDrawable(new free.rm.skytube.businessobjects.whitelist.CoverHiddenDrawable());
+        }
+        // the banner picture is never loaded (plain default banner)
+        binding.playlistBannerImageView.setImageResource(R.drawable.banner_default);
 
         // Force initialization
         videoGridAdapter.initializeList();

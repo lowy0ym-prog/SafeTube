@@ -182,7 +182,7 @@ public class SubsAdapter extends RecyclerViewAdapterEx<ChannelView, SubsAdapter.
 		void updateInfo(ChannelView channel) {
 			// Channel pictures come from a different server that some networks/filters block, so SafeTube
 			// draws its own round letter picture instead (always works, nothing to download).
-			binding.subChannelThumbnailImageView.setImageDrawable(new LetterAvatar(channel.getTitle()));
+			free.rm.skytube.businessobjects.whitelist.ChannelAvatars.apply(binding.subChannelThumbnailImageView, channel.getId().getRawId(), channel.getTitle());
 
             final String prefix;
             switch (channel.status()) {

@@ -178,10 +178,7 @@ public class LegacyCommentsAdapter extends BaseExpandableListAdapter {
             binding.commentTextView.setText(comment.getComment());
             binding.commentDateTextView.setText(comment.getDatePublished());
             binding.commentUpvotesTextView.setText(String.valueOf(comment.getLikeCount()));
-            Glide.with(context)
-                    .load(comment.getThumbnailUrl())
-                    .apply(new RequestOptions().placeholder(R.drawable.channel_thumbnail_default))
-                    .into(binding.commentThumbnailImageView);
+            free.rm.skytube.businessobjects.whitelist.ChannelAvatars.letter(binding.commentThumbnailImageView, comment.getAuthor());
 
             binding.commentThumbnailImageView.setOnClickListener(view -> {
                 if (comment.getAuthorChannelId() != null) {

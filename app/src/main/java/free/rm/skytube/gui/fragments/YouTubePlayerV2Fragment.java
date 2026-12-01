@@ -925,10 +925,9 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
                             videoDescriptionBinding.videoDescSubscribeButton.setChannelInfo(newPersistentChannel);
 
                             if (youTubeChannel != null) {
-                                Glide.with(requireContext())
-                                        .load(youTubeChannel.getThumbnailUrl())
-                                        .apply(new RequestOptions().placeholder(R.drawable.channel_thumbnail_default))
-                                        .into(videoDescriptionBinding.videoDescChannelThumbnailImageView);
+                                free.rm.skytube.businessobjects.whitelist.ChannelAvatars.apply(
+                                        videoDescriptionBinding.videoDescChannelThumbnailImageView,
+                                        youTubeChannel.getChannelId().getRawId(), youTubeChannel.getTitle());
 
                             }
                         })

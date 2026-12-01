@@ -102,3 +102,9 @@
 - App: a hidden cover is not loaded at all (no network request): a plain "Cover hidden" tile is shown; the playlist and its videos stay (videos are filtered individually). Playlist title/description naming a blocked woman also hides the cover.
 - Admin: "Hide new playlist covers" (default ON, freeCodeCamp only): covers not reviewed are not loaded. OFF: new covers load and are remembered; ON again: those remembered stay, only later ones are hidden. Per playlist: the three-dot menu has "Hide this cover".
 - Emulator test reads the app's own SAFETUBE_COVER log lines while scrolling the whole Playlists tab, for guard ON / OFF / ON with 3 covers made "new" by a test hook, and taps "Hide this cover".
+
+## Attempt 22 - bundled channel pictures + picture leak audit
+- Channel pictures (side menu, channel page, player, comments) no longer download anything: the 4 default channels use pictures bundled in assets/avatars (fetched once by CI with yt-dlp, viewed by eye: none shows a woman); other channels get a coloured letter circle. Nothing is loaded from googleusercontent.com for these.
+- Playlist page: cover only via the cover rule, banner never loaded. Full-size thumbnail viewer opens only for allowed videos.
+- LeakGuardTest fails the build if a new file loads pictures from the internet without review, or uses media artwork/WebView.
+- NOT yet tested at this point: emulator run of this build, NextDNS, monkey stress, playback.

@@ -278,10 +278,8 @@ public class ChannelBrowserFragment extends FragmentEx implements ChannelSubscri
 
 			this.channelVideosFragment.onFragmentSelected();
 
-			Glide.with(requireContext())
-					.load(channel.getThumbnailUrl())
-					.apply(new RequestOptions().placeholder(R.drawable.channel_thumbnail_default))
-					.into(binding.channelThumbnailImageView);
+			free.rm.skytube.businessobjects.whitelist.ChannelAvatars.apply(binding.channelThumbnailImageView,
+					channel.getChannelId().getRawId(), channel.getTitle());
 
 			// The real channel banner has the channel name drawn into it, which doubled the title
 			// text. SafeTube keeps the plain colour banner instead.

@@ -297,10 +297,7 @@ public class CommentsAdapter extends BaseExpandableListAdapter {
             Linker.setTextAndLinkify(binding.commentTextView, getCommentText(comment));
             binding.commentDateTextView.setText(comment.getTextualUploadDate());
             binding.commentUpvotesTextView.setText(String.valueOf(comment.getLikeCount()));
-            Glide.with(context)
-                    .load(NewPipeUtils.getThumbnailUrl(comment))
-                    .apply(new RequestOptions().placeholder(R.drawable.channel_thumbnail_default))
-                    .into(binding.commentThumbnailImageView);
+            free.rm.skytube.businessobjects.whitelist.ChannelAvatars.letter(binding.commentThumbnailImageView, comment.getUploaderName());
 
             binding.commentThumbnailImageView.setOnClickListener(view -> {
                 if (comment.getUploaderUrl() != null) {
