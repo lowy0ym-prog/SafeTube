@@ -259,3 +259,91 @@ Computer Basics 4: Decoding a Binary Number
 Computer Basics 3: Intro to Binary Code
 Computer Basics 2: More Computer Hardware
 Computer Basics 1: The 4 Basic Parts of a Computer
+
+Joke of the day. Do you get it?
+Can you guess what this is? Wrong answers only!
+Live Coding Project: Create a Drum Machine using Vue.js - with Gwen Faraday
+Why did the dev go broke?
+How to Build a Career in Tech: April Speight Connects the Dots
+Organizing a huge hackathon like TreeHacks is no small feat...but for Rachel, it was so worth it.
+Here's a little Monday Motivation for you.
+Don't get so wrapped up in the details that you forget the joy of coding
+Netflix was created because of a late fee - thanks, Blockbuster!
+"Oh, so this is what people mean by 'focus'!"
+Nonprofit Project Demo: Conference on Crimes Against Women - Dallas, Texas
+The advantages of being bilingual in tech
+Joke of the day: Why do programmers prefer dark mode?
+Software Engineer Preethi Kasireddy - Quincy Interviews Devs
+True or false: computers only understand 1s and 0s...?
+How Ania Kubów uses time blocking to make the most of her day
+Prepping for interviews? Here are some practical tips to help you out.
+How presenting a project to industry partners got Alison and Cindy invited to GitHub Universe
+Google almost had a very different name (and functionality)...
+The first webcam was invented to watch...coffee?
+Live Coding Project: Create a Pomodoro Clock using Vue.js - with Gwen Faraday
+PagerDuty Clone #shorts
+How Jessica "accidentally" became a developer while living and working in Japan
+Back in 2004, email seemed like a solved problem. But an engineer at Google had different ideas...
+Have you ever wondered where Python got its name?
+Do you know who the first computer programmer was?
+How can you, as a dev, get the most out of AI tools?
+If you're working on a college or job application, think about this: what makes you uniquely you?
+How to use the .rotateY() method in Three.js to make your 3D objects spin
+Sometimes breaking your code and figuring out how to fix it is the best way to understand it
+Ah, the age-old question. Who can relate?
+What is Agentic AI and how does it work? Ania explains here.
+Why a good pitch matters as much as (or sometimes more than) the product itself
+Logical And &&
+How to use the .add() method in Three.js
+Which elf gets the candy cane?
+Unit Testing in Vue.js - with Gwen Faraday
+How does an API work? Ania explains it simply here.
+Live Coding Project: Create a Calculator using Vue.js - with Gwen Faraday
+Git push -f? Uh huh...
+How to Build a Career in Tech: Tara Z. Manicsic Connects the Dots
+Can a single semicolon break an entire app?
+Apple's first logo was...complicated
+Nonprofit Project Demo: Options, Inc. - Big Lake, Minnesota
+"This is what people mean by focus, ok!" - Abbey, after being diagnosed with ADHD at 28
+Virtual Reality Developer Adriana Vecchioli - Developer Interview
+Sure, grades matter in school - but on the job market, hands-on experience is more meaningful
+Why Node and React?
+Live Coding Project: Create an Hour Tracking App using Vue.js - with Gwen Faraday
+Take ownership. Advocate for yourself. Get to know the support team.
+Did you know that Dijkstra came up with his famous algorithm in about 20 minutes?
+This hackathon team built a tool to help blind and visually impaired people learn Braille
+To understand what AI can do, we have to first understand what it CAN'T do.
+Resume Projects
+Remember your first hackathon? While it was probably scary, you probably learned a ton.
+Live Coding Project: Create an Hour Tracking App using Vue.js (Part 2) - with Gwen Faraday
+Can I ask you a question?
+Data Scientist Amber Thomas - Quincy Interviews Devs
+These days, you need more than just coding skills to get a good internship or job
+Why was the developer unhappy at their job...?
+Product Designer Kim Thuy Tu - Developer Interviews
+What has learning to code taught you...?
+Live Coding Project: Create a Markdown Previewer using Vue.js - with Gwen Faraday
+100 Days of Code
+#LockdownConf – How Developers are Adapting to the Coronavirus – All 4 Conference Panels
+Behind the popular AI tools lies a crucial bit of tech called a transformer.
+Why debugging vibe-coded projects is hard - and what to do instead
+All you need to start learning to code with freeCodeCamp is the will to do so.
+What was it like growing up in Dubai?
+Did you know...Instagram didn't start off as a photo-sharing app?
+Live Coding Project: Create a Random Quote Machine using Vue.js - with Gwen Faraday
+Programming isn't always fun - but you can still find joy in the boring bits
+Spatial computing might seem like something from the future, but it's not really...
+The challenges of turning a powerful braille learning prototype into real hardware
+Knitting and coding may not seem related - but they are
+How to Build a Career in Tech: Cassidy Williams (@cassidoo) Connects the Dots
+YouTube was almost a very different site...
+#freeCodeConf Greater Toronto Area 2017
+How Ania built a course that teaches devs to code their own AI agents
+Learning a new skill is tough. But as Jessica says, the only way to fail is to stop & not come back.
+Don't chase a path that looks good just because you feel like you're supposed to
+Getting into computer science thanks to a supportive teacher and skipping a favorite class
+In the beginning, Amazon sold...1 book. In its first week. What a start.
+Why Your Web Scraper Gets Blocked (And How to Fix It)
+How to use the .position() method in Three.js for perfect object placement
+The Bad Website Club bootcamp is back - and they're going through fCC's RWD cert
+AI tools can be super helpful - but they're not the answer to everything

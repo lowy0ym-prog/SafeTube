@@ -112,3 +112,9 @@
 ## Attempt 23 - emulator: playlist page, search, random-input stress test
 - Added phase 9 to tools/emu_test.sh: open a playlist page, search "python", then 2 x 1500 random events (adb monkey, seeds 11 and 42), counting crashes/ANRs. Results in shots/monkey_check.txt (not yet read at the time of writing).
 - Run 53 result: monkey 2 x 1500 events all injected, 0 FATAL EXCEPTION, 0 ANR. The playlist-page tap missed (tapped the channel picture), so the playlist page was NOT opened in that run; fixed the tap and re-run (attempt 24).
+
+## Attempt 25 - 676 never-reviewed videos found and reviewed (user found 3 women in "Developer Interviews")
+- Cause: the on-device check allowed any video not in the reviewed list if its title/description named no known woman. 676 of the channel's 2416 videos (older videos and many Shorts) had never been reviewed by eye, so women in them were shown. User found 3 in the Developer Interviews playlist (Adriana Vecchioli, Amber Thomas, Kim Thuy Tu; Preethi Kasireddy was already blocked by name).
+- Fix: fetched the full uploads list + all 71 playlists with yt-dlp (branch plvid), downloaded thumbnails, reviewed all 676 by eye (458 with detected faces at 420px, 200 without faces at 315px, 18 without a thumbnail are blocked). Result: 105 blocked (87 with a woman, anime/cartoon female characters and women on slides included; 18 unreviewable), 571 allowed. Seed tag fccscan5. Names added to Screening.
+- Also re-checked 12 of 39 sheets of already-allowed playlist videos (108 videos): no woman found. The other 27 sheets were NOT re-checked.
+- Limits: still only thumbnails; frames inside videos are not reviewed; ambiguous cartoons (e.g. elf mascot) were blocked, a few tiny people in website screenshots were left allowed.

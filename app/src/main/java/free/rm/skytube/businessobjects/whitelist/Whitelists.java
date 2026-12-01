@@ -223,6 +223,6 @@ public final class Whitelists {
         } catch (Exception e) {
             return; // no asset: nothing to seed
         }
-        w.seedVerdictsOnce("fccscan4", allow, block);
+        w.seedVerdictsOnce("fccscan5", allow, block);
     }
 }
