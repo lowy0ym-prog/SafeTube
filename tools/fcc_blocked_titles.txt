@@ -346,4 +346,4 @@ In the beginning, Amazon sold...1 book. In its first week. What a start.
 Why Your Web Scraper Gets Blocked (And How to Fix It)
 How to use the .position() method in Three.js for perfect object placement
 The Bad Website Club bootcamp is back - and they're going through fCC's RWD cert
-AI tools can be super helpful - but they're not the answer to everything
+AI tools can be super helpful - but they're not the answer to everythingSliding Panels: CSS Tutorial (Day 25 of CSS3 in 30 Days)
