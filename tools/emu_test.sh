@@ -247,6 +247,39 @@ read OX OY < shots/plD_opt.txt; echo "options tap: $OX $OY" >> shots/steps.txt
 if [ "$OX" != "NONE" ]; then adb shell input tap $OX $OY; sleep 2; shot plD_menu; read HX HY <<< "$(tapnode shots/plD_menu.xml "hide this cover")"; adb shell input tap $HX $HY; sleep 2; shot plD_after; fi
 adb logcat -d -v brief 2>/dev/null | grep SAFETUBE_COVER | grep "hidden-by-user" > shots/plD_cover.txt
 
+# ---- Phase 9: open one playlist page (header cover/banner), search screen, then random-input stress test
+adb shell am force-stop $PKG; sleep 2; adb logcat -c
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 20
+adb shell input tap 28 52; sleep 3
+read X Y <<< "$(tapnode shots/plD_drawer.xml freecodecamp 400 50)"; adb shell input tap $X $Y; sleep 20
+read PX PY <<< "$(tapnode shots/plD_ch.xml playlists)"; adb shell input tap $PX $PY; sleep 15
+python3 - <<'PY' > shots/pl9_tap.txt
+import re
+x=open('shots/plD_0.xml',encoding='utf-8').read()
+for m in re.finditer(r'<node[^>]*>',x):
+    s=m.group(0)
+    if 'thumbnail' in s.lower() and 'ImageView' in s:
+        b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s); a,bb,c,d=map(int,b.groups()); print((a+c)//2,(bb+d)//2); break
+else: print("NONE")
+PY
+read QX QY < shots/pl9_tap.txt; echo "playlist open tap: $QX $QY" >> shots/steps.txt
+if [ "$QX" != "NONE" ]; then adb shell input tap $QX $QY; sleep 15; shot pl9_page; fi
+adb logcat -d -v brief 2>/dev/null | grep -E "SAFETUBE_COVER|SAFETUBE_AVATAR" | sed 's/^.*SAFETUBE_//' | sort | uniq -c > shots/pl9_log.txt
+# search screen
+adb shell am force-stop $PKG; sleep 2
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 20
+shot s9_home
+adb shell input tap 250 52; sleep 2; adb shell input text "python"; adb shell input keyevent 66; sleep 15; shot s9_search
+# random-input stress test (no system keys / app switching), fixed seeds so it can be repeated
+adb shell am force-stop $PKG; sleep 2; adb logcat -c
+for seed in 11 42; do
+  adb shell monkey -p $PKG --pct-syskeys 0 --pct-appswitch 0 --pct-nav 0 --pct-majornav 5 --throttle 250 -s $seed -v 1500 > shots/monkey_$seed.txt 2>&1
+done
+{ echo "monkey runs: 2 x 1500 events"; grep -hE "Events injected|CRASH|ANR|Network stats|// " shots/monkey_11.txt shots/monkey_42.txt | head -20
+  echo "FATAL EXCEPTION lines in log: $(adb logcat -d 2>/dev/null | grep -c 'FATAL EXCEPTION')"
+  echo "ANR lines in log: $(adb logcat -d 2>/dev/null | grep -c 'ANR in')"; } > shots/monkey_check.txt
+shot s9_after_monkey
+
 adb logcat -d -v time > shots/logcat_full.txt 2>&1
 grep -E " E/| F/|AndroidRuntime|FATAL|SAFETUBE|Whitelist" shots/logcat_full.txt | grep -v "mdi\|MDD" | tail -300 > shots/logcat_filtered.txt
 rm shots/logcat_full.txt

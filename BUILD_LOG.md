@@ -108,3 +108,6 @@
 - Playlist page: cover only via the cover rule, banner never loaded. Full-size thumbnail viewer opens only for allowed videos.
 - LeakGuardTest fails the build if a new file loads pictures from the internet without review, or uses media artwork/WebView.
 - NOT yet tested at this point: emulator run of this build, NextDNS, monkey stress, playback.
+
+## Attempt 23 - emulator: playlist page, search, random-input stress test
+- Added phase 9 to tools/emu_test.sh: open a playlist page, search "python", then 2 x 1500 random events (adb monkey, seeds 11 and 42), counting crashes/ANRs. Results in shots/monkey_check.txt (not yet read at the time of writing).
