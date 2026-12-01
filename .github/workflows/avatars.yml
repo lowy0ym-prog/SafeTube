@@ -1,0 +1,20 @@
+name: avatars
+on:
+  push:
+    branches: [avatars]
+    paths: ['tools/avatars.py', '.github/workflows/avatars.yml']
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q yt-dlp opencv-python-headless==4.10.0.84 "numpy<2"
+      - run: python3 tools/avatars.py 2>&1 | tee out.log
+      - if: always()
+        run: |
+          mkdir /tmp/pub && cp -r out /tmp/pub/ && cp out.log /tmp/pub/
+          cd /tmp/pub && git init -q -b avatars-out && git add -A
+          git -c user.name=ci -c user.email=ci@example.invalid commit -qm avatars
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" avatars-out
