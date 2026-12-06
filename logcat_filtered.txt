@@ -1,0 +1,300 @@
+12-06 07:54:14.619 E/Utils   ( 1408): 	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:355)
+12-06 07:54:14.619 E/Utils   ( 1408): 	at android.content.IContentService$Stub.onTransact(IContentService.java:482)
+12-06 07:54:14.619 E/Utils   ( 1408): 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-06 07:54:14.619 E/Utils   ( 1408): 	at android.os.Binder.execTransact(Binder.java:1123)
+12-06 07:54:14.619 E/Utils   ( 1408): 
+12-06 07:54:15.947 E/CommitContentHelper( 1408): CommitContentHelper.share():50 No shareable uris mime-types [image/gif] match editor mime-types []
+12-06 07:54:18.217 E/CommitContentHelper( 1408): CommitContentHelper.share():50 No shareable uris mime-types [image/gif] match editor mime-types []
+12-06 07:54:44.675 E/APM_AudioPolicyManager(  376): setVolumeIndexForAttributes failed to set curve index for group 1 device 0x40000000
+12-06 07:54:44.675 E/AudioSystem-JNI(  495): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): isCaptionsServiceEnabled failed to check for captions component
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.captions.CaptionsService}
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2377)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createException(Parcel.java:2357)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2340)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2282)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.onGetCaptionsComponentStateW(VolumeDialogControllerImpl.java:441)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.access$2000(VolumeDialogControllerImpl.java:92)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl$W.handleMessage(VolumeDialogControllerImpl.java:825)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Looper.loop(Looper.java:223)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): Caused by: android.os.RemoteException: Remote stack trace:
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at com.android.server.pm.PackageManagerService.getComponentEnabledSetting(PackageManagerService.java:21417)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3216)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 	at android.os.Binder.execTransact(Binder.java:1123)
+12-06 07:54:44.690 E/vol.VolumeDialogControl(  702): 
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): isCaptionsServiceEnabled failed to check for captions component
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.captions.CaptionsService}
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2377)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createException(Parcel.java:2357)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2340)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2282)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.onGetCaptionsComponentStateW(VolumeDialogControllerImpl.java:441)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.access$2000(VolumeDialogControllerImpl.java:92)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl$W.handleMessage(VolumeDialogControllerImpl.java:825)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Looper.loop(Looper.java:223)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): isCaptionsServiceEnabled failed to check for captions component
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.captions.CaptionsService}
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2377)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createException(Parcel.java:2357)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2340)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2282)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.onGetCaptionsComponentStateW(VolumeDialogControllerImpl.java:441)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.access$2000(VolumeDialogControllerImpl.java:92)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl$W.handleMessage(VolumeDialogControllerImpl.java:825)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.Looper.loop(Looper.java:223)
+12-06 07:54:44.698 E/vol.VolumeDialogControl(  702): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-06 07:54:44.706 E/system_server(  495): No package ID ff found for ID 0xffffffff.
+12-06 07:54:45.445 E/APM_AudioPolicyManager(  376): setVolumeIndexForAttributes failed to set curve index for group 1 device 0x40000000
+12-06 07:54:45.445 E/AudioSystem-JNI(  495): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): isCaptionsServiceEnabled failed to check for captions component
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.captions.CaptionsService}
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2377)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createException(Parcel.java:2357)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2340)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2282)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.onGetCaptionsComponentStateW(VolumeDialogControllerImpl.java:441)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.access$2000(VolumeDialogControllerImpl.java:92)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl$W.handleMessage(VolumeDialogControllerImpl.java:825)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Looper.loop(Looper.java:223)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): isCaptionsServiceEnabled failed to check for captions component
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.captions.CaptionsService}
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2377)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createException(Parcel.java:2357)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2340)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2282)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.onGetCaptionsComponentStateW(VolumeDialogControllerImpl.java:441)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.access$2000(VolumeDialogControllerImpl.java:92)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl$W.handleMessage(VolumeDialogControllerImpl.java:825)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.Looper.loop(Looper.java:223)
+12-06 07:54:45.453 E/vol.VolumeDialogControl(  702): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-06 07:54:47.969 E/APM_AudioPolicyManager(  376): setVolumeIndexForAttributes failed to set curve index for group 1 device 0x40000000
+12-06 07:54:47.969 E/AudioSystem-JNI(  495): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+12-06 07:54:47.970 E/APM_AudioPolicyManager(  376): setVolumeIndexForAttributes failed to set curve index for group 1 device 0x40000000
+12-06 07:54:47.970 E/AudioSystem-JNI(  495): Command failed for android_media_AudioSystem_setStreamVolumeIndex: -22
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): isCaptionsServiceEnabled failed to check for captions component
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.captions.CaptionsService}
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2377)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createException(Parcel.java:2357)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2340)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2282)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.onGetCaptionsComponentStateW(VolumeDialogControllerImpl.java:441)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.access$2000(VolumeDialogControllerImpl.java:92)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl$W.handleMessage(VolumeDialogControllerImpl.java:825)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Looper.loop(Looper.java:223)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): Caused by: android.os.RemoteException: Remote stack trace:
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.server.pm.PackageManagerService.getComponentEnabledSetting(PackageManagerService.java:21417)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3216)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Binder.execTransact(Binder.java:1123)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): isCaptionsServiceEnabled failed to check for captions component
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.captions.CaptionsService}
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:2377)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.createException(Parcel.java:2357)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2340)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Parcel.readException(Parcel.java:2282)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.onGetCaptionsComponentStateW(VolumeDialogControllerImpl.java:441)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl.access$2000(VolumeDialogControllerImpl.java:92)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at com.android.systemui.volume.VolumeDialogControllerImpl$W.handleMessage(VolumeDialogControllerImpl.java:825)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.Looper.loop(Looper.java:223)
+12-06 07:54:47.981 E/vol.VolumeDialogControl(  702): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-06 07:54:57.863 I/AndroidRuntime(15375): VM exiting with result code 0.
+12-06 07:54:57.922 D/AndroidRuntime(15651): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 07:54:57.924 E/libc    (15651): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-06 07:54:57.924 E/libc    (15651): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-06 07:54:57.924 I/AndroidRuntime(15651): Using default boot image
+12-06 07:54:57.924 E/libc    (15651): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-06 07:54:57.924 I/AndroidRuntime(15651): Leaving lock profiling enabled
+12-06 07:54:57.924 E/libc    (15651): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-06 07:54:57.973 D/AndroidRuntime(15651): Calling main entry com.android.commands.monkey.Monkey
+12-06 07:55:02.993 E/libc    (  419): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-06 07:55:07.202 I/SAFETUBE_AVATAR(15393): bundled | Professor Messer
+12-06 07:55:07.361 E/YouTubeTasks(15393): Error during parsing video page for id=A2ERENC9FIQ, channel: UCkefXKtInZ9PLsoGRtml2FQ - name: 'Professor Messer' msg:YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.361 E/YouTubeTasks(15393): org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:862)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:905)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:821)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService.getDetails(NewPipeService.java:481)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks.lambda$getBulkSubscriptionVideos$5(YouTubeTasks.java:151)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks$$ExternalSyntheticLambda7.call(D8$$SyntheticClass:0)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleFromCallable.subscribeActual(SingleFromCallable.java:43)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.core.Single.subscribe(Single.java:4813)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleSubscribeOn$SubscribeOnObserver.run(SingleSubscribeOn.java:89)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:38)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:25)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-06 07:55:07.361 E/YouTubeTasks(15393): 	at java.lang.Thread.run(Thread.java:923)
+12-06 07:55:07.387 E/YouTubeTasks(15393): Error during parsing video page for id=VxOLBZWWBvs, channel: UCCezIgC97PvUuR4_gbFUs5g - name: 'Corey Schafer' msg:YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.387 E/YouTubeTasks(15393): org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:862)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:905)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:821)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService.getDetails(NewPipeService.java:481)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks.lambda$getBulkSubscriptionVideos$5(YouTubeTasks.java:151)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks$$ExternalSyntheticLambda7.call(D8$$SyntheticClass:0)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleFromCallable.subscribeActual(SingleFromCallable.java:43)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.core.Single.subscribe(Single.java:4813)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleSubscribeOn$SubscribeOnObserver.run(SingleSubscribeOn.java:89)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:38)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:25)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-06 07:55:07.387 E/YouTubeTasks(15393): 	at java.lang.Thread.run(Thread.java:923)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): Error during getting desired stream:org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:862)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:905)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:821)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService.getStreamInfoByVideoId(NewPipeService.java:229)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks.lambda$getDesiredStream$26(YouTubeTasks.java:381)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks$$ExternalSyntheticLambda24.call(D8$$SyntheticClass:0)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleFromCallable.subscribeActual(SingleFromCallable.java:43)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.core.Single.subscribe(Single.java:4813)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleSubscribeOn$SubscribeOnObserver.run(SingleSubscribeOn.java:89)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.core.Scheduler$DisposeTask.run(Scheduler.java:644)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledRunnable.run(ScheduledRunnable.java:65)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledRunnable.call(ScheduledRunnable.java:56)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-06 07:55:07.401 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.lang.Thread.run(Thread.java:923)
+12-06 07:55:07.520 E/YouTubeTasks(15393): Error during parsing video page for id=9ELvYEGJaZU, channel: UCkefXKtInZ9PLsoGRtml2FQ - name: 'Professor Messer' msg:YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.520 E/YouTubeTasks(15393): org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:862)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:905)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:821)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService.getDetails(NewPipeService.java:481)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks.lambda$getBulkSubscriptionVideos$5(YouTubeTasks.java:151)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks$$ExternalSyntheticLambda7.call(D8$$SyntheticClass:0)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleFromCallable.subscribeActual(SingleFromCallable.java:43)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.core.Single.subscribe(Single.java:4813)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleSubscribeOn$SubscribeOnObserver.run(SingleSubscribeOn.java:89)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:38)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:25)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-06 07:55:07.520 E/YouTubeTasks(15393): 	at java.lang.Thread.run(Thread.java:923)
+12-06 07:55:07.662 E/YouTubeTasks(15393): Error during parsing video page for id=JX2RWjenMwg, channel: UCkefXKtInZ9PLsoGRtml2FQ - name: 'Professor Messer' msg:Got error LIVE_STREAM_OFFLINE: "This live event will begin in 10 days."
+12-06 07:55:07.662 E/YouTubeTasks(15393): org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error LIVE_STREAM_OFFLINE: "This live event will begin in 10 days."
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:893)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:905)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:821)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService.getDetails(NewPipeService.java:481)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks.lambda$getBulkSubscriptionVideos$5(YouTubeTasks.java:151)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks$$ExternalSyntheticLambda7.call(D8$$SyntheticClass:0)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleFromCallable.subscribeActual(SingleFromCallable.java:43)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.core.Single.subscribe(Single.java:4813)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleSubscribeOn$SubscribeOnObserver.run(SingleSubscribeOn.java:89)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:38)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:25)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-06 07:55:07.662 E/YouTubeTasks(15393): 	at java.lang.Thread.run(Thread.java:923)
+12-06 07:55:07.886 E/YouTubeTasks(15393): Error during parsing video page for id=rNoUscsQUNM, channel: UCkefXKtInZ9PLsoGRtml2FQ - name: 'Professor Messer' msg:Got error LIVE_STREAM_OFFLINE: "This live event will begin in 3 days."
+12-06 07:55:07.886 E/YouTubeTasks(15393): org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException: Got error LIVE_STREAM_OFFLINE: "This live event will begin in 3 days."
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:893)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:905)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:821)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService.getDetails(NewPipeService.java:481)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks.lambda$getBulkSubscriptionVideos$5(YouTubeTasks.java:151)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks$$ExternalSyntheticLambda7.call(D8$$SyntheticClass:0)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleFromCallable.subscribeActual(SingleFromCallable.java:43)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.core.Single.subscribe(Single.java:4813)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleSubscribeOn$SubscribeOnObserver.run(SingleSubscribeOn.java:89)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:38)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledDirectTask.call(ScheduledDirectTask.java:25)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-06 07:55:07.886 E/YouTubeTasks(15393): 	at java.lang.Thread.run(Thread.java:923)
+12-06 07:55:18.396 E/SupplicantStaIfaceHal(  495): Can't call getKeyMgmtCapabilities_1_3, ISupplicantStaIface is null
+12-06 07:55:18.401 E/SupplicantStaIfaceHal(  495): Can't call getWpaDriverFeatureSet, ISupplicantStaIface is null
+12-06 07:55:18.407 E/WifiVendorHal(  495): stopRssiMonitoring(l.2078) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+12-06 07:55:18.407 E/SupplicantStaIfaceHal(  495): Can't call setPowerSave, ISupplicantStaIface is null
+12-06 07:55:18.407 E/SupplicantStaIfaceHal(  495): Can't call setBtCoexistenceMode, ISupplicantStaIface is null
+12-06 07:55:18.411 E/SupplicantStaIfaceHal(  495): Can't call setCountryCode, ISupplicantStaIface is null
+12-06 07:55:18.413 E/WifiScoringParams(  495): Invalid frequency(-1), using 5G as default rssi array
+12-06 07:55:18.421 E/WifiScanningService(  495): wifi driver loaded received while already loaded
+12-06 07:55:18.452 E/SupplicantStaIfaceHal(  495): Can't call listNetworks, ISupplicantStaIface is null
+12-06 07:55:18.452 E/SupplicantStaIfaceHal(  495): removeAllNetworks failed, got null networks
+12-06 07:55:18.452 E/WifiClientModeImpl(  495): Failed to remove networks on exiting connect mode
+12-06 07:55:18.460 E/WifiVendorHal(  495): stopRssiMonitoring(l.2078) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+12-06 07:55:18.460 E/SupplicantStaIfaceHal(  495): Can't call setPowerSave, ISupplicantStaIface is null
+12-06 07:55:18.460 E/SupplicantStaIfaceHal(  495): Can't call setBtCoexistenceMode, ISupplicantStaIface is null
+12-06 07:55:18.466 E/WifiVendorHal(  495): resetLogHandler(l.1530) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-06 07:55:18.476 E/WakeLock( 1141): GCM_HB_ALARM release without a matched acquire!
+12-06 07:55:18.494 E/WifiNative(  495): Could not get Iface object for interface null
+12-06 07:55:18.536 E/WifiNative(  495): Could not get Iface object for interface null
+12-06 07:55:18.954 E/RemoteAugmentedAutofillService(  495): Bad service name for flags 1048704: com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAugmentedAutofillService
+12-06 07:55:22.958 I/SAFETUBE_AVATAR(15393): bundled | Professor Messer
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): Error during getting desired stream:org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:862)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:905)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:821)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService.getStreamInfoByVideoId(NewPipeService.java:229)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks.lambda$getDesiredStream$26(YouTubeTasks.java:381)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at free.rm.skytube.businessobjects.YouTube.YouTubeTasks$$ExternalSyntheticLambda24.call(D8$$SyntheticClass:0)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleFromCallable.subscribeActual(SingleFromCallable.java:43)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.core.Single.subscribe(Single.java:4813)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.operators.single.SingleSubscribeOn$SubscribeOnObserver.run(SingleSubscribeOn.java:89)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.core.Scheduler$DisposeTask.run(Scheduler.java:644)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledRunnable.run(ScheduledRunnable.java:65)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at io.reactivex.rxjava3.internal.schedulers.ScheduledRunnable.call(ScheduledRunnable.java:56)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-06 07:55:23.143 E/SkyTube_YouTubePlayerV2Fragment(15393): 	at java.lang.Thread.run(Thread.java:923)
+12-06 07:55:27.826 E/libc    (  419): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-06 07:55:49.647 I/AndroidRuntime(15651): VM exiting with result code 0.
+12-06 07:55:49.866 D/AndroidRuntime(15752): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-06 07:55:49.868 E/libc    (15752): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-06 07:55:49.868 E/libc    (15752): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-06 07:55:49.868 I/AndroidRuntime(15752): Using default boot image
+12-06 07:55:49.868 E/libc    (15752): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-06 07:55:49.868 I/AndroidRuntime(15752): Leaving lock profiling enabled
+12-06 07:55:49.868 E/libc    (15752): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-06 07:55:49.924 D/AndroidRuntime(15752): Calling main entry com.android.commands.uiautomator.Launcher
+12-06 07:55:50.953 D/AndroidRuntime(15752): Shutting down VM

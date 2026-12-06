@@ -1,0 +1,18 @@
+15c15
+<  text="260,000 views"
+---
+>  text="290,000 views"
+17c17,18
+<  text="78,000 views"
+---
+>  text="429,000 views"
+>  text="79,000 views"
+22,23d22
+<  text="99,000 views"
+<  text="AI Agents for Beginners – From Architecture to a Working Sales &amp; Lead Enrichment Agent"
+30a30
+>  text="Hands-On Evolution of Deep Learning – Geoffrey Hinton’s AI Legacy"
+31a32
+>  text="How to Deploy, Secure, and Automate Full-Stack Web Apps – Course for Beginners"
+38d38
+<  text="PostgreSQL Hybrid Search Course – Keyword (BM25) + Vector Retrieval"

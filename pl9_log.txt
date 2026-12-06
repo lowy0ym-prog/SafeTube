@@ -1,0 +1,9 @@
+      1 AVATAR(14968): bundled | Bro Code
+      1 AVATAR(14968): bundled | Corey Schafer
+      1 AVATAR(14968): bundled | Professor Messer
+      3 AVATAR(14968): bundled | freeCodeCamp.org
+      2 COVER(14968): hidden | Documentaries
+      2 COVER(14968): shown | C / C++
+      1 COVER(14968): shown | Data Analysis with Python Course
+      1 COVER(14968): shown | Deep Learning with PyTorch Course - December 2020
+      2 COVER(14968): shown | the freeCodeCamp.org podcast

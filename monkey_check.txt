@@ -1,0 +1,23 @@
+monkey runs: 2 x 1500 events
+// Event percentages:
+//   0: 25.446428%
+//   1: 16.964285%
+//   2: 3.392857%
+//   3: 25.446428%
+//   4: -0.0%
+//   5: -0.0%
+//   6: -0.0%
+//   7: 5.0%
+//   8: -0.0%
+//   9: -0.0%
+//   10: 1.6964285%
+//   11: 22.053572%
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.lowy.safetube.oss/free.rm.skytube.gui.activities.MainActivity } in package com.lowy.safetube.oss
+    // Allowing start of Intent { cmp=com.lowy.safetube.oss/free.rm.skytube.gui.activities.YouTubePlayerActivity } in package com.lowy.safetube.oss
+    // Injection Failed
+    // Injection Failed
+    // Sending event #100
+    // Injection Failed
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity } in package com.google.android.apps.nexuslauncher
+FATAL EXCEPTION lines in log: 0
+ANR lines in log: 0

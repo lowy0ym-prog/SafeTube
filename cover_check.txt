@@ -1,0 +1,15 @@
+== A guard ON (default): playlists seen: 57
+  woman-cover playlists seen: 10 of 14 | shown: []
+  reviewed-clear playlists shown: 43 | hidden: ['Alexa Skill Development']
+  pretend-new covers: {'Data Science': ['hidden'], 'Python Tutorials': ['hidden'], 'React Tutorials': ['hidden']}
+  not in my reviewed list (new/unknown) shown: []
+== B guard OFF: playlists seen: 71
+  woman-cover playlists seen: 14 of 14 | shown: []
+  reviewed-clear playlists shown: 56 | hidden: ['Alexa Skill Development']
+  pretend-new covers: {'Data Science': ['shown'], 'Python Tutorials': ['shown'], 'React Tutorials': ['shown']}
+  not in my reviewed list (new/unknown) shown: []
+== C guard ON again: playlists seen: 71
+  woman-cover playlists seen: 14 of 14 | shown: []
+  reviewed-clear playlists shown: 56 | hidden: ['Alexa Skill Development']
+  pretend-new covers: {'Data Science': ['shown'], 'Python Tutorials': ['shown'], 'React Tutorials': ['shown']}
+  not in my reviewed list (new/unknown) shown: []

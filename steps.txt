@@ -1,0 +1,10 @@
+base fcc tap: 135 196
+beau fcc tap: 135 196
+lockon fcc tap: 135 196
+lockoff fcc tap: 135 196
+lockback fcc tap: 135 196
+plA playlists tab: 133 201
+plB playlists tab: 133 201
+plC playlists tab: 133 201
+options tap: 278 518
+playlist open tap: 48 128
