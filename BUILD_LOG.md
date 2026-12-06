@@ -119,3 +119,7 @@
 - Also re-checked 12 of 39 sheets of already-allowed playlist videos (108 videos): no woman found. The other 27 sheets were NOT re-checked.
 - Limits: still only thumbnails; frames inside videos are not reviewed; ambiguous cartoons (e.g. elf mascot) were blocked, a few tiny people in website screenshots were left allowed.
 - Re-check of all 39 sheets of already-allowed playlist videos (349 videos) finished: one woman found ("Sliding Panels: CSS Tutorial (Day 25 of CSS3 in 30 Days)", women's faces in the thumbnail) and moved to blocked (tag fccscan6). Thumbnails only; frames inside videos not reviewed.
+
+## Attempt 26 - second full pass over ALL allowed videos (user asked for a final, complete check)
+- Re-viewed every one of the 1477 earlier-allowed freeCodeCamp videos a second time (1128 not yet double-checked: 421 with detected faces at 420px, 707 without faces at 252px; the other 349 were checked in attempt 25). Found 13 more with women or female characters (e.g. women's faces in small inset pictures, phone mockups, a computer-vision face graphic, a Peppa Pig silhouette in a chatbot thumbnail). Blocked -> seed tag fccscan7. Final verdict list: 382 blocked, 2034 allowed.
+- Known weak spots, not fixed: thumbnails only; frames inside videos not reviewed; a few ambiguous tiny cartoon figures were left allowed; videos uploaded after this review are allowed or hidden by the text rule and the "lock new videos" toggle (default OFF, as requested).
