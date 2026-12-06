@@ -2,7 +2,7 @@ name: plvid
 on:
   push:
     branches: [plvid]
-    paths: ['tools/plvid.py', '.github/workflows/plvid.yml']
+    paths: ['tools/plall.py', '.github/workflows/plvid.yml']
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q yt-dlp opencv-python-headless==4.10.0.84 "numpy<2"
-      - run: python3 tools/plvid.py 2>&1 | tee out.log
+      - run: python3 tools/plall.py 2>&1 | tee out.log
       - if: always()
         run: |
           mkdir /tmp/pub && cp -r out /tmp/pub/ && cp out.log /tmp/pub/
